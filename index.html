@@ -34,7 +34,7 @@ button{font-family:inherit;cursor:pointer}
 #ctl{position:absolute;right:12px;top:13px;z-index:95;display:none;gap:8px}#ctl.on{display:flex}#ctl .pbtn{opacity:.75}#ctl .pbtn:hover{opacity:1}
 #ctl .pbtn,#rtop .pbtn{font-size:12px;height:26px;line-height:1;padding:0 9px;border-width:3px;box-shadow:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
 #mute{position:absolute;right:10px;top:10px;z-index:90;font-size:16px;padding:4px 10px}
-.shake{animation:shk .5s}
+.shake{animation:shk .5s}.shake.zm{animation:zm .5s}@keyframes zm{0%{scale:var(--zs,.8);translate:0 0}20%{scale:var(--zs,.8);translate:-12px 6px}40%{scale:var(--zs,.8);translate:10px -8px}60%{scale:var(--zs,.8);translate:-8px 4px}80%{scale:var(--zs,.8);translate:6px -2px}99%{scale:var(--zs,.8);translate:0 0}100%{scale:1;translate:0 0}}
 @keyframes shk{0%,100%{translate:0 0}20%{translate:-12px 6px}40%{translate:10px -8px}60%{translate:-8px 4px}80%{translate:6px -2px}}
 #sweep{position:absolute;inset:0;pointer-events:none;z-index:85}
 .sheet{position:absolute;top:-40px;width:420px;height:620px;background:#efe4cc;border:4px solid #1a1420;box-shadow:inset -10px 0 0 #d8c9a8}
@@ -339,7 +339,7 @@ body.touch .shArr{width:46px;height:40px;font-size:16px}
 const $=id=>document.getElementById(id);
 const stage=$('stage');
 let rotSkip=false;
-function fit(){const s=Math.min(innerWidth/960,innerHeight/540);stage.style.transform=`scale(${s})`;
+function fit(){const s=Math.min(innerWidth/960,innerHeight/540);stage.style.transform=`scale(${s})`;stage.style.setProperty('--zs',Math.min(1,1/s).toFixed(3));
   const port=innerHeight>innerWidth&&innerWidth<820;$('rot').classList.toggle('on',port&&!rotSkip);document.body.classList.toggle('touch',matchMedia('(pointer:coarse)').matches);}
 $('rotSkip').onclick=()=>{rotSkip=true;fit();};
 addEventListener('resize',fit);fit();
@@ -955,7 +955,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(SAVE));}catch(e){
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('ctl').className=(id==='vn'||id==='room')?'on':'';$('cSkip').style.display=id==='vn'?'':'none';}
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800);}
 function flash(col,ms=500){const f=$('flash');f.style.background=col;f.animate([{opacity:1},{opacity:0}],{duration:ms});}
-function shake(){['vn','roomView'].forEach(id=>{const e=$(id);e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});}
+function shake(z){['vn','roomView'].forEach(id=>{const e=$(id);e.classList.remove('shake','zm');if(z)e.classList.add('zm');void e.offsetWidth;e.classList.add('shake');});}
 function sweep(cb){SFX.flip(9);const sw=$('sweep');sw.innerHTML='';
   for(let i=0;i<6;i++){const d=document.createElement('div');d.className='sheet';sw.appendChild(d);
     d.animate([{transform:`translateX(1000px) rotate(${8-i*2}deg)`},{transform:`translateX(-80px) rotate(${-4+i}deg)`,offset:.55},{transform:`translateX(-1100px) rotate(-10deg)`}],{duration:900,delay:i*70,easing:'ease-in-out',fill:'both'});}
@@ -1209,7 +1209,7 @@ function step(){
   if('bw' in L)CG.bw=!!L.bw;
   if(L.hide){$('box').classList.remove('on');$('sub').classList.remove('on');}
   if(L.fx==='red')flash('#c8140a',900);if(L.fx==='white')flash('#fff',900);
-  if(L.shake)shake();
+  if(L.shake)shake(L.shake==='zm');
   if(L.caption){const c=$('caption');c.textContent=L.caption;c.style.opacity=1;setTimeout(()=>c.style.opacity=0,3800);}
   if(L.typetitle){const b=$('bigT'),t=L.typetitle;b.textContent='';b.className='tt';let i=0;const g=VN.gen;
     const iv=setInterval(()=>{if(g!==VN.gen){clearInterval(iv);return;}i++;b.textContent=t.slice(0,i);if(t[i-1]&&t[i-1]!==' ')SFX.type&&SFX.type();if(i>=t.length){clearInterval(iv);vt(()=>{b.className='';b.textContent='';vt(step,400);},L.dur||1800);}},90);return;}
@@ -1282,7 +1282,7 @@ const ACE_INTRO=[
   {wait:3000},
   {n:'포성과 비명이 뒤엉킨 전장.',auto:4500},
   {n:'동생을 향해 날아든 마그마의 주먹 앞으로, 그는 망설임 없이 몸을 던졌다.',auto:5000},
-  {cg:'ace_05',pan:'r',shake:1,n:'용암의 팔이 그의 가슴을 꿰뚫었다.',auto:4500},
+  {cg:'ace_05',pan:'r',shake:'zm',n:'용암의 팔이 그의 가슴을 꿰뚫었다.',auto:4500},
   {cg:'ace_00',pan:'s',s:['루피','luffy','……에이스?'],auto:4000},
   {cg:'ace_02',pan:'d',n:'용암의 팔이, 그의 가슴을 꿰뚫고 있었다.',auto:4500},
   {cg:'ace_04',pan:'d',hide:1,wait:3800},
