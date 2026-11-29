@@ -1222,7 +1222,7 @@ function step(){
   step();
 }
 function say(L){say0(L);if(L.auto&&!MANUAL){const i0=VN.i,g=VN.gen;setTimeout(()=>{if(g!==VN.gen||VN.i!==i0||MANUAL)return;if(VN.typing)advance();if(VN.wait)advance();},(VN.full||'').length*45+L.auto);}}
-function say0(L){if(VN.chr&&CHR[VN.chr+'_c']){const k=(L.s&&L.s[0]===CHRNM[VN.chr])?(CHR[L.s[1]]?L.s[1]:VN.chr):VN.chr+'_c';if($('chr').dataset.k!==k){$('chr').src=CHR[k];$('chr').dataset.k=k;}}if($('vn').classList.contains('subm')){const t=L.s?(typeof L.s[2]==='function'?L.s[2]():L.s[2]):(typeof L.n==='function'?L.n():L.n);const sb=$('sub');sb.classList.toggle('nar',!L.s);sb.classList.toggle('br',!!L.br);sb.classList.toggle('gj',!!(L.s&&L.s[1]==='gojo'));
+function say0(L){if(VN.chr&&CHR[VN.chr+'_c']){const k=(L.s&&L.s[0]===CHRNM[VN.chr])?(CHR[L.s[1]]?L.s[1]:VN.chr):VN.chr+'_c';if($('chr').dataset.k!==k){$('chr').src=CHR[k];$('chr').dataset.k=k;}}if($('vn').classList.contains('subm')){const t=L.s?(typeof L.s[2]==='function'?L.s[2]():L.s[2]):(typeof L.n==='function'?L.n():L.n);const sb=$('sub');sb.classList.toggle('nar',!L.s);sb.classList.toggle('br',!!L.br);sb.classList.toggle('gj',!!(L.s&&L.s[1]==='gojo'&&!L.w));
     VN.full=t;let i=0;sb.style.transition='';sb.textContent='';sb.classList.add('on');clearInterval(VN.typing);VN.sub=true;
     VN.typing=setInterval(()=>{i++;sb.textContent=t.slice(0,i);if(i>=t.length){clearInterval(VN.typing);VN.typing=null;VN.wait=true;}},45);return;}
   VN.sub=false;const b=$('box');b.classList.add('on');$('nx').style.display='none';
@@ -1668,8 +1668,8 @@ const GOJ_INTRO=[
   {s:['고죠','gojo','그 점은 미안하게 생각해.'],auto:1227},
   {cg:'goj_n07'},
   {s:['게토','geto','질투 나는군. 그래도 네가 만족했다면 그걸로 충분하지, 뭐.'],auto:1732},
-  {s:['고죠','gojo','…만족이라. 등을 두드려준 사람들 중에'],auto:1413},
-  {s:['고죠','gojo','네가 있었다면 만족했을지도.'],auto:1254},
+  {s:['고죠','gojo','…만족이라. 등을 두드려준 사람들 중에'],w:1,auto:1413},
+  {s:['고죠','gojo','네가 있었다면 만족했을지도.'],w:1,auto:1254},
   {cg:'goj_n08'},
   {s:['게토','geto','하핫.'],auto:934},
   {cg:'goj_n09'},
