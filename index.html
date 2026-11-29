@@ -211,7 +211,7 @@ body.touch .shArr{width:46px;height:40px;font-size:16px}
 #bigT{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;letter-spacing:6px;color:#f4f0e8;z-index:16;opacity:0;pointer-events:none;transform:scale(1.06);transition:opacity .35s ease-out,transform 2.6s ease-out}
 #bigT.sm{font-size:22px;letter-spacing:3px;transform:none}#bigT.tt{font-size:22px;letter-spacing:3px;transform:none!important;transition:none!important;opacity:1}#bigT.on{opacity:1;transform:scale(1)}#bigT.out{opacity:0;transition:opacity 1.1s ease-in}
 #sub{position:absolute;left:60px;right:60px;bottom:0;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:22px;line-height:1.45;color:#f4f0e8;z-index:14;opacity:0;transition:opacity .5s;word-break:keep-all;pointer-events:none}
-#sub.on{opacity:1}#sub.nar{color:#cfc6b8}
+#sub.on{opacity:1}#sub.br{white-space:pre-line}#sub.nar{color:#cfc6b8}
 #vn[data-ch=gojo] #sub,#vn[data-ch=gojo] #sub.nar{color:#fff}
 #vn[data-ch=gojo] #sub.gj{color:#7cc8ff}
 #chr{position:absolute;left:50%;bottom:112px;width:300px;image-rendering:pixelated;transform:translate(-50%,40px);opacity:0;transition:opacity 1s ease,transform 1s ease;z-index:9;pointer-events:none}
@@ -1222,7 +1222,7 @@ function step(){
   step();
 }
 function say(L){say0(L);if(L.auto&&!MANUAL){const i0=VN.i,g=VN.gen;setTimeout(()=>{if(g!==VN.gen||VN.i!==i0||MANUAL)return;if(VN.typing)advance();if(VN.wait)advance();},(VN.full||'').length*45+L.auto);}}
-function say0(L){if(VN.chr&&CHR[VN.chr+'_c']){const k=(L.s&&L.s[0]===CHRNM[VN.chr])?(CHR[L.s[1]]?L.s[1]:VN.chr):VN.chr+'_c';if($('chr').dataset.k!==k){$('chr').src=CHR[k];$('chr').dataset.k=k;}}if($('vn').classList.contains('subm')){const t=L.s?(typeof L.s[2]==='function'?L.s[2]():L.s[2]):(typeof L.n==='function'?L.n():L.n);const sb=$('sub');sb.classList.toggle('nar',!L.s);sb.classList.toggle('gj',!!(L.s&&L.s[1]==='gojo'));
+function say0(L){if(VN.chr&&CHR[VN.chr+'_c']){const k=(L.s&&L.s[0]===CHRNM[VN.chr])?(CHR[L.s[1]]?L.s[1]:VN.chr):VN.chr+'_c';if($('chr').dataset.k!==k){$('chr').src=CHR[k];$('chr').dataset.k=k;}}if($('vn').classList.contains('subm')){const t=L.s?(typeof L.s[2]==='function'?L.s[2]():L.s[2]):(typeof L.n==='function'?L.n():L.n);const sb=$('sub');sb.classList.toggle('nar',!L.s);sb.classList.toggle('br',!!L.br);sb.classList.toggle('gj',!!(L.s&&L.s[1]==='gojo'));
     VN.full=t;let i=0;sb.style.transition='';sb.textContent='';sb.classList.add('on');clearInterval(VN.typing);VN.sub=true;
     VN.typing=setInterval(()=>{i++;sb.textContent=t.slice(0,i);if(i>=t.length){clearInterval(VN.typing);VN.typing=null;VN.wait=true;}},45);return;}
   VN.sub=false;const b=$('box');b.classList.add('on');$('nx').style.display='none';
@@ -1660,7 +1660,7 @@ const GOJ_INTRO=[
   {s:['고죠','gojo','난 모두를 좋아해. 외롭진 않았어.'],auto:1360},
   {s:['고죠','gojo','하지만 어딘가 인간으로서라기보다는 생물로서, 그런 선이 그어져 있었지.'],auto:1892},
   {cg:'goj_n04'},
-  {s:['고죠','gojo','단련된 육체, 습득한 기술, 갈고닦은 센스와 즉흥적인 발상, 순발력, 모든 걸 쏟아냈어.'],auto:2158},
+  {s:['고죠','gojo','단련된 육체, 습득한 기술, 갈고닦은 센스와 즉흥적인 발상, 순발력.\n모든 걸 쏟아냈어.'],br:1,auto:2158},
   {s:['고죠','gojo','스쿠나에겐 모두 전하고 싶었고, 전해지길 바랐지.'],auto:1573},
   {cg:'goj_n06'},
   {s:['고죠','gojo','즐거웠어.'],auto:988},
