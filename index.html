@@ -1118,20 +1118,21 @@ function pagesHTML(sp){const E=allEnds();
   if(sp===0){const R=[-3,2,2,-2,-1,3],TR=[-5,4,3,-4,6,-3];
     const L=`<div class="pg-in"><h3>시작</h3><img class="por" src="${URL_[G.por]}"${G.porColor?' style="filter:none"':''}><div class="q">${G.quote}</div><button class="pbtn" id="startBtn">▶ 기억 펼치기</button></div>${decoHTML(0,'L')}`;
     let h=`<div class="pg-in"><h3>엔딩 열람 <span style="float:right">${Object.keys(E).length} / ${Object.keys(G.ends).length}</span></h3><div id="eGrid">`;
-    for(let i=1;i<=Object.keys(G.ends).length;i++){const e=E[i],st=`style="--r:${R[i-1]}deg;--tr:${TR[i-1]}deg"`;h+=e?`<div class="ec on" data-e="${i}" ${st}><div class="phw"><img class="ph" src="${endImg(i,e)}"></div><div class="lb">${i}. ${G.ends[i]}</div></div>`
-      :`<div class="ec" ${st}><div class="phw"><img class="lk" src="${URL_.lock}"></div><div class="lb">${i}. ???</div></div>`;}
+    for(let k=0;k<ORD().length;k++){const i=ORD()[k],e=E[i],st=`style="--r:${R[k]}deg;--tr:${TR[k]}deg"`;h+=e?`<div class="ec on" data-e="${i}" ${st}><div class="phw"><img class="ph" src="${endImg(i,e)}"></div><div class="lb">${EN(i)}. ${G.ends[i]}</div></div>`
+      :`<div class="ec" ${st}><div class="phw"><img class="lk" src="${URL_.lock}"></div><div class="lb">${EN(i)}. ???</div></div>`;}
     return [L,h+`</div><button class="pgBtn nx" id="pgNx" aria-label="다음 장"></button></div>${decoHTML(0,'R')}`];}
-  const pol=(i,x,y,r,tr)=>{const e=E[i];return `<div class="pol ${e?'on':''}" data-e="${i}" style="left:${x}px;top:${y}px;--r:${r}deg;--tr:${tr}deg"><div class="phw">${e?`<img src="${e.photo}">`:'<span class="qm">?</span>'}</div><div class="lb">${e?`${i}. ${G.ends[i]}`:`${i}. ???`}</div></div>`;};
-  return [`<div class="pg-in"><h3>${G.roomName} 사진</h3>${pol(1,6,58,-4,5)}${pol(2,150,112,3,-4)}${pol(3,22,240,2,4)}<button class="pgBtn pv" id="pgPv" aria-label="앞 장"></button></div>${decoHTML(1,'L')}`,
-          `<div class="pg-in"><h3>&nbsp;</h3>${pol(4,30,40,3,-3)}${pol(5,150,160,-3,5)}${G.ends[6]?pol(6,10,250,-1,-5):''}</div>${decoHTML(1,'R')}`];}
+  const pol=(i,x,y,r,tr)=>{const e=E[i];return `<div class="pol ${e?'on':''}" data-e="${i}" style="left:${x}px;top:${y}px;--r:${r}deg;--tr:${tr}deg"><div class="phw">${e?`<img src="${e.photo}">`:'<span class="qm">?</span>'}</div><div class="lb">${e?`${EN(i)}. ${G.ends[i]}`:`${EN(i)}. ???`}</div></div>`;};
+  return [`<div class="pg-in"><h3>${G.roomName} 사진</h3>${pol(ORD()[0],6,58,-4,5)}${pol(ORD()[1],150,112,3,-4)}${pol(ORD()[2],22,240,2,4)}<button class="pgBtn pv" id="pgPv" aria-label="앞 장"></button></div>${decoHTML(1,'L')}`,
+          `<div class="pg-in"><h3>&nbsp;</h3>${pol(ORD()[3],30,40,3,-3)}${pol(ORD()[4],150,160,-3,5)}${ORD()[5]?pol(ORD()[5],10,250,-1,-5):''}</div>${decoHTML(1,'R')}`];}
+const EN=i=>G.endNo&&G.endNo[i]!=null?G.endNo[i]:i,ORD=()=>Object.keys(G.ends).map(Number).sort((a,b)=>EN(a)-EN(b));
 function fillPages(){$('book').classList.remove('th-ace','th-gojo','th-rengoku');$('book').classList.add('th-'+(THEME[G.id]?G.id:'ace'));
   const [L,Rh]=pagesHTML(spread);$('lp').innerHTML=L;$('rp').innerHTML=Rh;bindPages();}
 function bindPages(){const E=allEnds();
   if($('startBtn'))$('startBtn').onclick=e=>{e.stopPropagation();SFX.flip1();startGame();};
   document.querySelectorAll('#book .page .ec.on').forEach(el=>el.onclick=()=>{const i=+el.dataset.e,e=E[i];SFX.flip1();
-    showPic(endImg(i,e),`엔딩 ${i} · ${G.ends[i]}`,`메멘토리움_${G.ch.nm}_엔딩${i}`,()=>{loc=normLoc(e.loc);runEnding(i,true);});});
+    showPic(endImg(i,e),`엔딩 ${EN(i)} · ${G.ends[i]}`,`메멘토리움_${G.ch.nm}_엔딩${EN(i)}`,()=>{loc=normLoc(e.loc);runEnding(i,true);});});
   document.querySelectorAll('#book .page .pol.on').forEach(el=>el.onclick=()=>{const i=+el.dataset.e,e=E[i];SFX.flip1();
-    showPic(e.photo,`엔딩 ${i}의 방`,`메멘토리움_${G.ch.nm}_방사진${i}`,null);});
+    showPic(e.photo,`엔딩 ${EN(i)}의 방`,`메멘토리움_${G.ch.nm}_방사진${EN(i)}`,null);});
   if($('pgNx'))$('pgNx').onclick=()=>turnPage(1);if($('pgPv'))$('pgPv').onclick=()=>turnPage(0);
   bindDeco();}
 let turning=false,bkX=null,bkY=0;
@@ -1758,7 +1759,6 @@ const GOJ_END={
     {cg:'goj_end2c',fin:2400},{wait:2200},
     {s:['고죠','gojo','뭐-, 어떻게든 되겠지.']},
     {s:['고죠','gojo','기대할게, 모두.']},
-    {n:'방은 정리됐지만, 그는 아직 상자 안에 있다.'},
     {cut:1},{lb:0,fit:0,bg:'black'}
   ],
   3:[
@@ -1824,7 +1824,7 @@ const DATA={
       let e=3;if(pin)e=2;else if(aceIn===0&&decIn>0)e=4;else if(correct===own.length&&decIn===0&&!pOut)e=1;
       return {e,aceIn,correct,decIn,total:own.length,wrong:decIn+(aceIn-correct)+(pin||pOut?1:0),missing:own.length-aceIn};},noMove:5,roomName:'고죠의 방',whom:'나',por:'gojo_por',me:'ijichi',quote:'"괜찮아, 내가 최강이니까."',
     slots:GOJ_SLOT,items:GOJ_ITEMS,init:{},drawRoom:(c,t)=>SC.roomGojoImg(c,t),endImg:{1:'goj_true6',2:'goj_end2c',3:'goj_e3_9',5:'goj_end5a'},ghost:{spr:'gbody',x:84,y:34,w:40,h:60},
-    intro:GOJ_INTRO,warn:GOJ_WARN,endings:GOJ_END,ends:{1:'그들의 푸른 봄',2:'봉인',3:'최강',4:'보조감독',5:'닫힌 상자'},
+    intro:GOJ_INTRO,warn:GOJ_WARN,endings:GOJ_END,endNo:{2:0},ends:{1:'그들의 푸른 봄',2:'봉인',3:'최강',4:'보조감독',5:'닫힌 상자'},
     miss:w=>`${w.nm}은 아직 상자 안에 있네. `}
 };
 
@@ -2015,7 +2015,7 @@ function runEnding(e,replay){
     $('box').classList.remove('on');$('sub').classList.remove('on');
     VN.q=[];VN.i=0;VN.done=()=>{};
     {const f=$('fade');f.style.transition='opacity 1.6s ease';f.style.background='#000';void f.offsetWidth;f.style.opacity=1;}
-    setTimeout(()=>{{const f=$('fade');f.style.transition='opacity .6s';f.style.opacity=0;}showCard(`엔딩 ${e} · ${G.ends[e]}${replay?'':'\n\n앨범에 사진이 저장되었습니다.'}`,1);if(!replay)SFX.chime();VN.done=()=>{const go2=()=>{$('fade').style.opacity=0;playBgm('calm');openAlbum(G.ch);};if(e===1){VN.done=()=>{};$('card').classList.remove('on');rollCredits(go2);}else go2();};},1800);
+    setTimeout(()=>{{const f=$('fade');f.style.transition='opacity .6s';f.style.opacity=0;}showCard(`엔딩 ${EN(e)} · ${G.ends[e]}${replay?'':'\n\n앨범에 사진이 저장되었습니다.'}`,1);if(!replay)SFX.chime();VN.done=()=>{const go2=()=>{$('fade').style.opacity=0;playBgm('calm');openAlbum(G.ch);};if(e===1){VN.done=()=>{};$('card').classList.remove('on');rollCredits(go2);}else go2();};},1800);
   });
 }
 </script>
