@@ -955,7 +955,7 @@ function persist(){try{localStorage.setItem(KEY,JSON.stringify(SAVE));}catch(e){
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('ctl').className=(id==='vn'||id==='room')?'on':'';$('cSkip').style.display=id==='vn'?'':'none';}
 function toast(t){const e=$('toast');e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800);}
 function flash(col,ms=500){const f=$('flash');f.style.background=col;f.animate([{opacity:1},{opacity:0}],{duration:ms});}
-function shake(){stage.classList.remove('shake');void stage.offsetWidth;stage.classList.add('shake');}
+function shake(){['vn','roomView'].forEach(id=>{const e=$(id);e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');});}
 function sweep(cb){SFX.flip(9);const sw=$('sweep');sw.innerHTML='';
   for(let i=0;i<6;i++){const d=document.createElement('div');d.className='sheet';sw.appendChild(d);
     d.animate([{transform:`translateX(1000px) rotate(${8-i*2}deg)`},{transform:`translateX(-80px) rotate(${-4+i}deg)`,offset:.55},{transform:`translateX(-1100px) rotate(-10deg)`}],{duration:900,delay:i*70,easing:'ease-in-out',fill:'both'});}
@@ -1282,7 +1282,7 @@ const ACE_INTRO=[
   {wait:3000},
   {n:'포성과 비명이 뒤엉킨 전장.',auto:4500},
   {n:'동생을 향해 날아든 마그마의 주먹 앞으로, 그는 망설임 없이 몸을 던졌다.',auto:5000},
-  {cg:'ace_05',pan:'r',n:'용암의 팔이 그의 가슴을 꿰뚫었다.',auto:4500},
+  {cg:'ace_05',pan:'r',shake:1,n:'용암의 팔이 그의 가슴을 꿰뚫었다.',auto:4500},
   {cg:'ace_00',pan:'s',s:['루피','luffy','……에이스?'],auto:4000},
   {cg:'ace_02',pan:'d',n:'용암의 팔이, 그의 가슴을 꿰뚫고 있었다.',auto:4500},
   {cg:'ace_04',pan:'d',hide:1,wait:3800},
@@ -1682,7 +1682,7 @@ const GOJ_INTRO=[
   {cg:'goj_n11b'},
   {s:['고죠','gojo','그래…?'],auto:961},
   {cg:'goj_n12'},
-  {s:['고죠','gojo','학장님―!!!'],auto:1041},
+  {s:['고죠','gojo','학장님―!!!'],shake:1,auto:1041},
   {s:['고죠','gojo','주술사에게 후회 없는 죽음이란 없다고 하지 않았나요?!'],auto:1653},
   {cg:'goj_n13',hide:1,wait:2185},
   {cg:'goj_n14',hide:1,wait:2185},
