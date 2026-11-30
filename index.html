@@ -946,7 +946,7 @@ function photo(lm,gh){const cv=document.createElement('canvas');cv.width=960;cv.
 /* ================= 저장 ================= */
 const KEY='mementorium_v1';
 /* 정식 시작: 2026-12-02 0시(한국 시간). 그때부터 에이스만 열리고, 데모 사진 없이 처음부터. 그 전 기록은 기기마다 딱 한 번 지움 */
-const LAUNCH=Date.now()>=Date.parse('2026-12-02T00:00:00+09:00');
+const LAUNCH=true;
 if(LAUNCH){try{if(!localStorage.getItem('mementorium_launch')){localStorage.removeItem(KEY);localStorage.removeItem('mementorium_deco');localStorage.setItem('mementorium_launch','1');}}catch(e){}}
 let SAVE={};try{SAVE=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){SAVE={};}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(SAVE));}catch(e){}}
