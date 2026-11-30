@@ -294,6 +294,16 @@ body.doc>section.bridge{position:relative;overflow:hidden;text-align:center;padd
 .bridge p{font-size:clamp(16px,1.5vw,22px);color:var(--cream);margin-bottom:30px}
 body.doc>section#play{text-align:center;align-items:center}
 </style>
+<style>
+/* 오프닝 · 게임 소개 */
+body.doc>section.opening{background:#07060b;text-align:center;align-items:center}
+.opening .olg{width:clamp(150px,14vw,230px);image-rendering:pixelated;margin:0 auto}
+.opening .ovis{margin-top:clamp(26px,4vh,44px);font-size:clamp(16px,1.4vw,21px);line-height:1.9;color:var(--dim)}
+.opening .opr{margin-top:clamp(30px,5vh,56px);font-size:13px;letter-spacing:.5em;color:var(--sun)}
+.art .cards2.three{grid-template-columns:repeat(3,1fr)!important}
+.art .credit{margin:clamp(14px,2.6vh,30px) 0 clamp(18px,3vh,34px)!important}
+@media (max-width:900px){.art .cards2.three{grid-template-columns:1fr!important}}
+</style>
 </head>
 <style>
 body.doc>section.dhead{min-height:calc(100vh - var(--nav) - 31px)!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;padding-top:24px!important;padding-bottom:24px!important}
@@ -461,6 +471,14 @@ body.doc .art{position:relative}
   <button id="menuBtn" aria-label="메뉴">☰</button>
 </nav>
 
+<section class="opening">
+  <div class="in">
+    <img class="olg" src="img/dotage_cream.png" alt="Dotage">
+    <p class="ovis">한 점 한 점 찍은 도트처럼 작고 성실하게,<br>갓 구운 소시지처럼 따뜻한 게임을 만듭니다.</p>
+    <div class="opr">DOTAGE PRESENTS</div>
+  </div>
+</section>
+
 <header class="hero" id="top">
   <div class="slides" aria-hidden="true">
     <div class="sl on" style="background-image:url('img/hero_night.webp')"></div>
@@ -504,7 +522,23 @@ body.doc .art{position:relative}
 </div></section>
 
 <section><div class="art">
-  <div class="kicker">04 · DESIGN</div>
+  <div class="kicker">03 · GAME</div>
+  <h2>《메멘토리움》은 이런 게임입니다</h2>
+  <div class="credit">
+    <div><b>장르</b><span>유품 정리 퍼즐 · 비주얼 노벨</span></div>
+    <div><b>플랫폼</b><span>웹 브라우저 (PC · 모바일) · 설치 없음</span></div>
+    <div><b>플레이어</b><span>그를 떠나보낸 ‘나’</span></div>
+    <div><b>키워드</b><span>애도 · 기억 · 유품 · 도트</span></div>
+  </div>
+  <div class="cards2 three">
+    <div><b>정답이 있는 방</b>정해진 칸은 없지만, 물건마다 있어야 할 자리가 있습니다. 그 자리는 캐릭터를 알아야 보입니다.</div>
+    <div><b>엔딩 여섯 개</b>무엇을 어디에 놓았는지, 남의 물건을 가려냈는지에 따라 결말이 갈립니다.</div>
+    <div><b>다섯 개의 기억</b>캐릭터마다 다른 방, 다른 유품. 앞 캐릭터의 진엔딩을 보면 다음 로그북이 열립니다.</div>
+  </div>
+</div></section>
+
+<section><div class="art">
+  <div class="kicker">04 · HOW TO PLAY</div>
   <h2>애도의 순서를 플레이의 순서로</h2>
   <p>게임의 흐름은 애도 상담에서 널리 쓰이는 심리학자 윌리엄 워든의 <b>‘애도의 네 가지 과업’</b>을 바탕으로 짰습니다. 워든은 애도를 그저 시간이 지나면 저절로 끝나는 감정이 아니라, <b>남겨진 사람이 하나씩 해내야 하는 일</b>로 보았습니다. 플레이어는 한 판을 하는 동안 이 네 단계를 차례로 지나갑니다.</p>
   <div class="tasks wide">
