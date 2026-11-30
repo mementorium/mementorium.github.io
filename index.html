@@ -98,7 +98,7 @@ button{font-family:inherit;cursor:pointer}
 .album .tag{position:absolute;left:0;right:0;bottom:-30px;text-align:center;background:none;color:#f6ead6;font-size:9px;letter-spacing:1px;text-shadow:1px 1px 0 #1a1420}
 .album .tag.go{color:#ffe6b8}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-4px) rotate(.6deg)}}
-#shAbout{position:absolute;top:12px;left:0;right:0;width:max-content;margin:0 auto;font-size:12px;color:#b8acc6;text-decoration:none;z-index:5;padding:2px 6px}#shAbout:hover{color:#f6ead0;text-decoration:underline}#shReset{position:absolute;right:16px;bottom:14px;font-size:12px;color:#8a7f96;background:none;border:none}
+#shAbout{position:absolute;top:13px;right:12px;font-size:12px;height:26px;line-height:1;padding:0 9px;border-width:3px;box-shadow:none;display:inline-flex;align-items:center;text-decoration:none;z-index:5}#shReset{position:absolute;right:16px;bottom:14px;font-size:12px;color:#8a7f96;background:none;border:none}
 #toast{position:absolute;left:50%;top:460px;transform:translateX(-50%);background:#1a1420;border:3px solid #e8d9b8;padding:8px 18px;font-size:18px;opacity:0;transition:opacity .3s;z-index:70;pointer-events:none;white-space:nowrap}
 
 /* album */
@@ -284,7 +284,7 @@ body.touch .shArr{width:46px;height:40px;font-size:16px}
 
   <div id="shelf" class="screen">
     <canvas class="bg" id="shelfBg" width="960" height="540"></canvas>
-    <a id="shAbout" href="https://mementorium.github.io/about/" target="_blank" rel="noopener">게임 소개 · mementorium.github.io/about</a>
+    <a id="shAbout" class="pbtn sm dark" href="https://mementorium.github.io/about/" target="_blank" rel="noopener" title="mementorium.github.io/about">게임 소개</a>
     <div id="shTitle">누구의 기억을 펼치시겠습니까?</div>
     <div id="albums"></div>
     <button class="shArr" id="shPrev">◀</button><button class="shArr" id="shNext">▶</button><div id="shDots"></div>
